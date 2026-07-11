@@ -1,0 +1,18 @@
+{
+  "name": "Local Creator Toolkit",
+  "short_name": "LCT",
+  "description": "画像と音声を端末内だけで整えるクリエイターツール",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
