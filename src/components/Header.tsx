@@ -1,4 +1,4 @@
-import { AudioLines, Box, Image, Menu, Moon, PackageCheck, Sun, X } from 'lucide-react'
+import { AudioLines, Box, Boxes, Clapperboard, Image, Menu, Moon, PackageCheck, Sun, X } from 'lucide-react'
 import { useState } from 'react'
 import type { Theme, Workspace } from '../types'
 
@@ -34,6 +34,12 @@ export function Header({ workspace, theme, onTheme, onNavigate }: HeaderProps) {
         </button>
         <button className={workspace === 'audio' ? 'is-active' : ''} onClick={() => navigate('audio')}>
           <AudioLines /> 音声
+        </button>
+        <button className={workspace === 'video' ? 'is-active' : ''} onClick={() => navigate('video')}>
+          <Clapperboard /> 動画
+        </button>
+        <button className={workspace === 'model' ? 'is-active' : ''} onClick={() => navigate('model')}>
+          <Boxes /> 3D
         </button>
         <button className={workspace === 'package' ? 'is-active' : ''} onClick={() => navigate('package')}>
           <PackageCheck /> 配布パック

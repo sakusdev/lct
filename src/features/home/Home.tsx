@@ -1,7 +1,9 @@
 import {
   ArrowRight,
   AudioLines,
+  Boxes,
   Check,
+  Clapperboard,
   CloudOff,
   FileArchive,
   Image,
@@ -19,20 +21,16 @@ import { fileKind } from '../../utils/format'
 
 interface HomeProps {
   onNavigate: (workspace: Workspace, files?: File[]) => void
-  notify: (title: string, detail?: string, tone?: 'success' | 'warning' | 'danger' | 'neutral') => void
 }
 
-export function Home({ onNavigate, notify }: HomeProps) {
+export function Home({ onNavigate }: HomeProps) {
   const receive = (files: File[]) => {
     const kinds = new Set(files.map(fileKind))
     if (kinds.size === 1 && kinds.has('image')) onNavigate('image', files)
     else if (kinds.size === 1 && kinds.has('audio')) onNavigate('audio', files.slice(0, 2))
-    else {
-      if (kinds.has('video') || kinds.has('model')) {
-        notify('動画・3D編集は今後の公開予定です', 'ファイル整理と配布ZIP作成にはそのまま利用できます。', 'neutral')
-      }
-      onNavigate('package', files)
-    }
+    else if (kinds.size === 1 && kinds.has('video')) onNavigate('video', files.slice(0, 1))
+    else if (kinds.size === 1 && kinds.has('model')) onNavigate('model', files)
+    else onNavigate('package', files)
   }
 
   return (
@@ -82,8 +80,28 @@ export function Home({ onNavigate, notify }: HomeProps) {
             </span>
             <span className="tool-card__arrow"><ArrowRight /></span>
           </button>
-          <button className="tool-card tool-card--package" onClick={() => onNavigate('package')}>
+          <button className="tool-card tool-card--video" onClick={() => onNavigate('video')}>
             <span className="tool-card__number">03</span>
+            <span className="tool-card__icon"><Clapperboard /></span>
+            <span className="tool-card__body">
+              <strong>動画を整える</strong>
+              <small>VIDEO STUDIO</small>
+              <span>切り出し・圧縮・解像度変更・回転・音声抽出</span>
+            </span>
+            <span className="tool-card__arrow"><ArrowRight /></span>
+          </button>
+          <button className="tool-card tool-card--model" onClick={() => onNavigate('model')}>
+            <span className="tool-card__number">04</span>
+            <span className="tool-card__icon"><Boxes /></span>
+            <span className="tool-card__body">
+              <strong>3Dモデルを確認</strong>
+              <small>3D INSPECTOR</small>
+              <span>プレビュー・構造検査・軽量化・GLB書き出し</span>
+            </span>
+            <span className="tool-card__arrow"><ArrowRight /></span>
+          </button>
+          <button className="tool-card tool-card--package" onClick={() => onNavigate('package')}>
+            <span className="tool-card__number">05</span>
             <span className="tool-card__icon"><PackageCheck /></span>
             <span className="tool-card__body">
               <strong>配布用にまとめる</strong>
@@ -121,8 +139,8 @@ export function Home({ onNavigate, notify }: HomeProps) {
           </ul>
         </div>
         <div className="future-strip">
-          <span><Layers3 /> Video & 3D tools are on the roadmap</span>
-          <span>Local Creator Toolkit · v0.1</span>
+          <span><Layers3 /> Image · Audio · Video · 3D · Package</span>
+          <span>Local Creator Toolkit · v0.2</span>
         </div>
       </section>
     </main>

@@ -14,5 +14,7 @@ describe('application shell', () => {
     expect(screen.getByRole('heading', { name: /素材を入れる/ })).toBeInTheDocument()
     expect(screen.getByText('アップロードなし')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /画像を整える/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /動画を整える/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /3Dモデルを確認/ })).toBeInTheDocument()
   })
 })

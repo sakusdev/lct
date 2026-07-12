@@ -7,3 +7,7 @@ interface Navigator {
 interface HTMLInputElement {
   webkitdirectory: boolean
 }
+
+interface HTMLCanvasElement {
+  captureStream(frameRate?: number): MediaStream
+}

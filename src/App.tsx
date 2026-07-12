@@ -6,11 +6,13 @@ import type { Theme, ToastMessage, Workspace } from './types'
 
 const ImageWorkspace = lazy(() => import('./features/image/ImageWorkspace').then((module) => ({ default: module.ImageWorkspace })))
 const AudioWorkspace = lazy(() => import('./features/audio/AudioWorkspace').then((module) => ({ default: module.AudioWorkspace })))
+const VideoWorkspace = lazy(() => import('./features/video/VideoWorkspace').then((module) => ({ default: module.VideoWorkspace })))
+const ModelWorkspace = lazy(() => import('./features/model/ModelWorkspace').then((module) => ({ default: module.ModelWorkspace })))
 const PackageWorkspace = lazy(() => import('./features/package/PackageWorkspace').then((module) => ({ default: module.PackageWorkspace })))
 
 const workspaceFromHash = (): Workspace => {
   const value = window.location.hash.slice(1)
-  return value === 'image' || value === 'audio' || value === 'package' ? value : 'home'
+  return value === 'image' || value === 'audio' || value === 'video' || value === 'model' || value === 'package' ? value : 'home'
 }
 
 export default function App() {
@@ -47,10 +49,12 @@ export default function App() {
   return (
     <div className="app-shell">
       <Header workspace={workspace} theme={theme} onTheme={() => setTheme((value) => (value === 'light' ? 'dark' : 'light'))} onNavigate={navigate} />
-      {workspace === 'home' && <Home onNavigate={navigate} notify={notify} />}
+      {workspace === 'home' && <Home onNavigate={navigate} />}
       <Suspense fallback={<div className="route-loading"><span /><strong>ツールを準備しています</strong></div>}>
         {workspace === 'image' && <ImageWorkspace key={`image-${handoff?.id ?? 'empty'}`} initialFiles={handoff?.files} onBack={() => navigate('home')} notify={notify} />}
         {workspace === 'audio' && <AudioWorkspace key={`audio-${handoff?.id ?? 'empty'}`} initialFiles={handoff?.files} onBack={() => navigate('home')} notify={notify} />}
+        {workspace === 'video' && <VideoWorkspace key={`video-${handoff?.id ?? 'empty'}`} initialFiles={handoff?.files} onBack={() => navigate('home')} notify={notify} />}
+        {workspace === 'model' && <ModelWorkspace key={`model-${handoff?.id ?? 'empty'}`} initialFiles={handoff?.files} onBack={() => navigate('home')} notify={notify} />}
         {workspace === 'package' && <PackageWorkspace key={`package-${handoff?.id ?? 'empty'}`} initialFiles={handoff?.files} onBack={() => navigate('home')} notify={notify} />}
       </Suspense>
       <footer className="app-footer page-width"><span>Local Creator Toolkit</span><span>すべての処理は、このブラウザの中で。</span><span>Made for creators.</span></footer>

@@ -1,4 +1,4 @@
-export type Workspace = 'home' | 'image' | 'audio' | 'package'
+export type Workspace = 'home' | 'image' | 'audio' | 'video' | 'model' | 'package'
 export type Mode = 'basic' | 'advanced'
 export type Theme = 'light' | 'dark'
 
